@@ -2,21 +2,21 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const lines = [
-  "ONE FORMULA, SAME FACE",
-  "FACE LOCK: Mara, 32, oval-long 1.35:1, almond eyes, gap 1 width, straight low brows, narrow nose, fuller lower lip, 2mm mole left cheek below eye, widow's-peak hairline, dark-brown centre-part, pores, no smoothing",
-  "STYLE+LIGHT LOCK: gouache+ink grain; palette #1E2A38/#C98A5B/#E8DCC8/#7A9B8E; key upper-left 45deg, rim upper-right, 4200K, soft contrast",
-  "TEMPLATE: [FACE]+[STYLE+LIGHT] verbatim +{pose=3/4}{wardrobe=rust top}{camera=85mm}{scene=studio}; slots only; new character=swap FACE",
-  "S1 rainy tram/yellow raincoat/looking back/35mm waist-up: 'Mara 1.35:1, left-cheek mole, widow's peak'",
-  "S2 sunlit kitchen/green apron/laughing, mug/50mm close-up: 'Mara 1.35:1, left-cheek mole, widow's peak'",
-  "S3 ridge dusk/navy parka+scarf/profile walking/24mm full-body: 'Mara 1.35:1, left-cheek mole, widow's peak'",
-  "CHECK (FAIL=new seed, keep locks): mole left+below eye; almond eyes, gap=1 width; catchlight upper-left, rim right; palette no new hue; 5 fingers; grain even, pores visible",
+  "SAME FACE: SEF",
+  "FACE LOCK: Sef,61,skull H:W 1.18:1,jaw 140deg,deep amber #B06A1E eyes,gap 0.9 width,brow-eye 8mm,notch left brow,nose 0.32 face,thin upper/full lower lip,forked grey beard,bald fringe #9A9A94,3 age spots right temple,skin #8A5A3B,pores,no smoothing",
+  "STYLE+LIGHT LOCK: risograph 2-ink grain,misregister 1mm;#143C4B/#D95D39/#F2E6CF;key upper-left 40deg,rim upper-right,3200K,hard shadow;lock beats scene light",
+  "TEMPLATE: [FACE]+[STYLE] verbatim,anchor:1.3+{pose=3/4}{expr=calm}{wear=indigo coat}{cam=85mm}{scene=studio}{prop=none}{seed=7};slots only;new face=swap FACE+anchor",
+  "S1 harbor dawn/oilskin/back-look/rope/35mm waist-up:'Sef 1.18:1,left notch,amber eyes'",
+  "S2 bakery/apron/laughing/flour hands/50mm close:'Sef 1.18:1,left notch,amber eyes'",
+  "S3 desert/cloak+scarf/profile/staff/24mm full:'Sef 1.18:1,left notch,amber eyes'",
+  "CHECK(FAIL=reroll,inpaint marker,locks fixed):notch left brow;gap 0.9;amber both;catchlight UL,rim UR;2 inks+paper only;5 fingers;grain even,spots right temple",
 ];
 
 const entry = lines.join(String.fromCharCode(10));
 if (entry.length < 1 || entry.length > 1000) {
   throw new Error("entry length out of range: " + entry.length);
 }
-const anchor = "Mara 1.35:1, left-cheek mole";
+const anchor = "Sef 1.18:1,left notch,amber eyes";
 const anchorCount = entry.split(anchor).length - 1;
 if (anchorCount !== 3) {
   throw new Error("face anchor must repeat in all 3 scenes, found: " + anchorCount);
